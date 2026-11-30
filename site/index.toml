@@ -30,7 +30,7 @@ hash = "784d29cf9ef6561724b58a0de139c66ef355c6b083071559cf2fc0d9258b906a"
 
 [[files]]
 file = "config/CSC/config.toml"
-hash = "fd43c2455ede876839c1079f878917bc7f9ad7e2c3a1bd7d675be76b4fba1f1f"
+hash = "a5544f764bc0da32a63a357720545b30842787dde700ac04418287c5ab15c5be"
 
 [[files]]
 file = "config/CSC/config_old_2026_08_25_19_11_59.toml"
@@ -21434,6 +21434,11 @@ metafile = true
 [[files]]
 file = "mods/forgedpaginatedadvancements.pw.toml"
 hash = "0c5c9349f1713987b1464ead0ef8b3d295b556fcd9abfe9c3da2bbfe2c1e67a4"
+metafile = true
+
+[[files]]
+file = "mods/framedbg2support.pw.toml"
+hash = "e7e3d67099aff830b6bc66d6b3b2f31ec1f55e180c12628891b19937d1702f19"
 metafile = true
 
 [[files]]

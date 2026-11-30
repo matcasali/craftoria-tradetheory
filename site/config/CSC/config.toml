@@ -53,7 +53,8 @@ UUID = "07f74018-263e-4cee-9574-3cdc12c6c474"
         "simulated",
         "aeronautics",
         "offroad",
-        "yuushya" ]
+        "yuushya",
+        "framedblocks" ]
     # #----------------------------------------------------------------------
     # The Block or Item you don't want to emerge in Schematic
     # Any block will clear if remove method failed!
