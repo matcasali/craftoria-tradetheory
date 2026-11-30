@@ -8,7 +8,9 @@
 
 Craftoria (TeamAOF/Craftoria) is a packwiz pack: every release tag holds pack.toml, index.toml and the files they
 list. This pack is that, plus Trade Theory and OrbitPerm from extra/files/, plus pins for dependencies newer than
-Craftoria ships (NeoForge: the highest minimum the bundled jars declare; mods: extra/pins/). Settings are in pack.json.
+Craftoria ships (NeoForge: the highest minimum the bundled jars declare; mods: extra/pins/), plus mods Craftoria doesn't
+have (extra/mods/, packwiz files pointing at CurseForge), plus entries added to lists in Craftoria's config files
+(pack.json's configLists). Settings are in pack.json.
 
 Two outputs. Players: a CurseForge-format zip, Craftoria's own for that release with the bundled and pinned mods
 added as override files, released on GitHub (too big for Pages); Prism imports it from the site's link (a redirect to
@@ -152,6 +154,29 @@ def build():
                          "hash": d["download"]["hash"], "replacesCurseForgeProject": replaced.get("project-id")})
             theirs.write_text(ours)
 
+    # mods Craftoria doesn't ship (extra/mods/): left out once Craftoria has the same CurseForge project itself
+    shipped = {curseforge_project(f) for f in PACK.glob("mods/*.pw.toml")}
+    for extra in extra_mods():
+        project = curseforge_project(extra)
+        if project in shipped:
+            print(f"  extra mod {extra.name}: Craftoria ships CurseForge project {project} itself, theirs is kept")
+            continue
+        if (PACK / "mods" / extra.name).exists():
+            sys.exit(f"extra/mods/{extra.name}: Craftoria has a different mod by that file name")
+        shutil.copy2(extra, PACK / "mods" / extra.name)
+        print(f"  extra mod {extra.name} (CurseForge project {project})")
+
+    # entries added to lists in Craftoria's config files (pack.json's configLists)
+    for edit in CONFIG.get("configLists", []):
+        target = PACK / edit["file"]
+        if not target.exists():
+            sys.exit(f"configLists: Craftoria has no {edit['file']} any more")
+        text = target.read_text(encoding="utf-8")
+        edited = add_to_toml_list(text, edit["key"], edit["add"], edit["file"])
+        if edited != text:
+            target.write_text(edited, encoding="utf-8")
+            print(f"  {edit['file']}: {edit['key']} + {', '.join(edit['add'])}")
+
     # sides. Craftoria's files say "both" or, written by Prism's tools, nothing ('' is invalid for packwiz): resource
     # and shader packs only matter to players; client-only mods are the ones its server installer skips
     # (server_files/server-setup-config.yaml, CurseForge project ids), which crash a dedicated server; the rest is
@@ -220,6 +245,39 @@ def set_side(pw_toml, side):
         pw_toml.write_text(new, encoding="utf-8")
 
 
+def extra_mods():
+    """The packwiz files of mods Craftoria doesn't ship (extra/mods/), each pointing at a CurseForge file."""
+    mods = sorted((ROOT / "extra" / "mods").glob("*.pw.toml"))
+    for f in mods:
+        if curseforge_project(f) is None:
+            sys.exit(f"extra/mods/{f.name} has no [update.curseforge] project-id and file-id")
+    return mods
+
+
+def curseforge_project(pw_toml):
+    """The CurseForge project id a packwiz file names, or None."""
+    return tomllib.loads(pw_toml.read_text(encoding="utf-8")).get("update", {}).get("curseforge", {}).get("project-id")
+
+
+def add_to_toml_list(text, key, values, where):
+    """{text} with {values} appended to the TOML string list {key} (those not already in it), formatting kept."""
+    m = re.search(rf"(?ms)^[ \t]*{re.escape(key)}[ \t]*=[ \t]*\[(.*?)\]", text)
+    if not m:
+        sys.exit(f"configLists: {where} has no list {key}")
+    body = m.group(1)
+    present = re.findall(r'"([^"]*)"', body)
+    missing = [v for v in values if v not in present]
+    if not missing:
+        return text
+    items = list(re.finditer(r'"[^"]*"', body))
+    if not items:
+        return text[:m.start(1)] + ", ".join(f'"{v}"' for v in missing) + text[m.start(1):]
+    indent = re.search(r'\n([ \t]*)"', body)
+    separator = ",\n" + indent.group(1) if indent else ", "   # one item per line when the list is written that way
+    end = m.start(1) + items[-1].end()
+    return text[:end] + "".join(f'{separator}"{v}"' for v in missing) + text[end:]
+
+
 def craftoria_curseforge_zip(src):
     """The URL of Craftoria's own CurseForge pack for this release (its server installer's modpackUrl)."""
     config = (src / "server_files" / "server-setup-config.yaml").read_text(encoding="utf-8")
@@ -230,7 +288,8 @@ def craftoria_curseforge_zip(src):
 
 
 def curseforge():
-    """The players' pack: Craftoria's CurseForge zip with bundled jars and pins as overrides."""
+    """The players' pack: Craftoria's CurseForge zip with bundled jars and pins as overrides, extra mods as CurseForge
+    entries, and the config list entries."""
     built = json.loads((WORK / "built.json").read_text())
     print(f"Craftoria's CurseForge pack: {built['curseforgeZip']}")
     jars = bundled_jars()
@@ -246,6 +305,12 @@ def curseforge():
             sys.exit(f"pins replace CurseForge projects {sorted(replaced)}, but the manifest lists "
                      f"{len(manifest['files']) - len(files)} of them")
         manifest["files"] = files
+        # mods Craftoria doesn't ship: CurseForge entries like theirs (Prism downloads them, or asks for blocked ones)
+        listed = {f["projectID"] for f in files}
+        for extra in extra_mods():
+            cf = tomllib.loads(extra.read_text(encoding="utf-8"))["update"]["curseforge"]
+            if cf["project-id"] not in listed:
+                files.append({"projectID": cf["project-id"], "fileID": cf["file-id"], "required": True})
         manifest["name"], manifest["author"] = CONFIG["name"], CONFIG["author"]
         manifest["version"] = f"{built['tag']}+tradetheory-{built['mod']}"
         neoforge = [l for l in manifest["minecraft"]["modLoaders"] if l["id"].startswith("neoforge-")]
@@ -253,9 +318,18 @@ def curseforge():
             sys.exit(f"expected one NeoForge loader in Craftoria's manifest, found {manifest['minecraft']['modLoaders']}")
         neoforge[0]["id"] = "neoforge-" + built["versions"]["neoforge"]
         z.writestr("manifest.json", json.dumps(manifest, indent=2))
+        # the same config list entries as the server's pack (configLists)
+        edits = {f"{overrides}/{e['file']}": e for e in CONFIG.get("configLists", [])}
         for info in src.infolist():
-            if info.filename != "manifest.json":
-                z.writestr(info, src.read(info))
+            if info.filename == "manifest.json":
+                continue
+            data = src.read(info)
+            edit = edits.pop(info.filename, None)
+            if edit:
+                data = add_to_toml_list(data.decode("utf-8"), edit["key"], edit["add"], info.filename).encode("utf-8")
+            z.writestr(info, data)
+        for name, edit in edits.items():   # a file Craftoria's zip doesn't carry: the server pack's edited copy
+            z.write(PACK / edit["file"], name)
         for jar in jars:
             z.write(jar, f"{overrides}/mods/{jar.name}")
         for pin in built["pins"]:

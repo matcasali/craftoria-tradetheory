@@ -4,5 +4,14 @@
   "craftoriaRepo": "TeamAOF/Craftoria",
   "siteUrl": "https://craftoria-tradetheory.pages.dev",
   "instanceZip": "Craftoria-TradeTheory.zip",
-  "repo": "matcasali/craftoria-tradetheory"
+  "repo": "matcasali/craftoria-tradetheory",
+  "configLists": [
+    {
+      "file": "config/CSC/config.toml",
+      "key": "WhiteListModList",
+      "add": [
+        "framedblocks"
+      ]
+    }
+  ]
 }

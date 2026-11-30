@@ -14,6 +14,12 @@ Launch. Every launch brings the pack up to date.
 - **Trade Theory:** `scripts/publish-mod.sh` builds the mod and pushes its jar; the workflow does the rest.
 - **OrbitPerm:** replace its jar in `extra/files/` and push the change. The workflow bundles it on both the client and
   server. Open OrbitPerm from the inventory sidebar to manage fine-grained FTB claim permissions.
+- **Mods Craftoria doesn't have:** a packwiz file in `extra/mods/` naming the CurseForge project and file (like
+  Craftoria's own, e.g. `framedbg2support.pw.toml`); the server pack gets it as is, the players' zip as a CurseForge
+  entry. Once Craftoria ships the same project, theirs is kept.
+- **Config lists:** `configLists` in `pack.json` adds entries to string lists in Craftoria's config files (now:
+  `framedblocks` in CSC's `WhiteListModList`, so schematics keep framed blocks' data), in both the server pack and the
+  players' zip. Only the missing entries are added, so Craftoria's own changes to the file still come through.
 - **Dependencies:** the pack keeps Craftoria's NeoForge version unless a bundled mod declares a higher minimum.
   Mods in `extra/pins/` replace Craftoria's copies only while Craftoria's are older.
 - **Players (now):** a CurseForge-format zip: Craftoria's own for the release, with bundled mods and pins added as
@@ -32,9 +38,10 @@ Launch. Every launch brings the pack up to date.
 ## Layout
 | Path | What |
 |---|---|
-| `pack.json` | Name, site address, Craftoria repository, minimum NeoForge |
+| `pack.json` | Name, site address, Craftoria repository, entries added to config lists (`configLists`) |
 | `extra/files/` | One Trade Theory jar and one OrbitPerm jar |
 | `extra/pins/` | Mods to raise when Craftoria's are older |
+| `extra/mods/` | Mods Craftoria doesn't ship (packwiz files pointing at CurseForge) |
 | `scripts/build.py` | `check` / `build` / `site` |
 | `updater/` | The updater for Prism and the server |
 | `prism/` | The instance template and the players' page |
