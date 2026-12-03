@@ -21437,9 +21437,8 @@ hash = "0c5c9349f1713987b1464ead0ef8b3d295b556fcd9abfe9c3da2bbfe2c1e67a4"
 metafile = true
 
 [[files]]
-file = "mods/framedbg2support.pw.toml"
-hash = "e7e3d67099aff830b6bc66d6b3b2f31ec1f55e180c12628891b19937d1702f19"
-metafile = true
+file = "mods/framedbg2support-0.5.1.jar"
+hash = "f283c8ea7d7b3b17c6be4918a81bd1f03107a021c7426cd5a87f3c8be1fd8637"
 
 [[files]]
 file = "mods/framedblocks.pw.toml"
@@ -22358,7 +22357,7 @@ metafile = true
 
 [[files]]
 file = "mods/orbitperm-neoforge-1.21.1-0.1.0.jar"
-hash = "55496d785db2bd738e70cb0653b2bf377f4b9696493255bd11d8ad3163b0b8fd"
+hash = "6ab325331b2dca1d215cf05bb94c770dab6364cc566e6db7da7de325ee6184f9"
 
 [[files]]
 file = "mods/overloaded-armor-bar.pw.toml"
@@ -22872,7 +22871,7 @@ metafile = true
 
 [[files]]
 file = "mods/tradetheory-1.4.1.jar"
-hash = "870faae24e548ded78d5594eb1872a1b6c06e7cfd17cb38d4e630c39b3e58594"
+hash = "58b9365d24f86a931698c65a1e0b5d8364039b3f05734c071641515e30ab8169"
 
 [[files]]
 file = "mods/transfer-labels.pw.toml"
