@@ -1,7 +1,7 @@
 # Craftoria + Trade Theory
 
-[Craftoria](https://github.com/TeamAOF/Craftoria) with Trade Theory and OrbitPerm, as a self-updating pack for Prism
-Launcher, published at **https://craftoria-tradetheory.pages.dev**.
+[Craftoria](https://github.com/TeamAOF/Craftoria) with Trade Theory, OrbitPerm and our Framed Blocks Building Gadgets
+Support fork, published for Prism Launcher at **https://craftoria-tradetheory.pages.dev**.
 
 ## Players
 In Prism: *Add Instance → Import*, paste `https://craftoria-tradetheory.pages.dev/Craftoria-TradeTheory.zip`, OK,
@@ -14,9 +14,12 @@ Launch. Every launch brings the pack up to date.
 - **Trade Theory:** `scripts/publish-mod.sh` builds the mod and pushes its jar; the workflow does the rest.
 - **OrbitPerm:** replace its jar in `extra/files/` and push the change. The workflow bundles it on both the client and
   server. Open OrbitPerm from the inventory sidebar to manage fine-grained FTB claim permissions.
-- **Mods Craftoria doesn't have:** a packwiz file in `extra/mods/` naming the CurseForge project and file (like
-  Craftoria's own, e.g. `framedbg2support.pw.toml`); the server pack gets it as is, the players' zip as a CurseForge
-  entry. Once Craftoria ships the same project, theirs is kept.
+- **Framed Blocks Building Gadgets Support:** replace the fork's jar in `extra/files/` and push the change.
+  The workflow bundles it in the GitHub release zip and the server's packwiz pack. The fork charges for FramedBlocks
+  camos in Building Gadgets 2 pastes and replaces the original CurseForge project (1564206) in both outputs.
+- **Mods Craftoria doesn't have:** add a packwiz file in `extra/mods/` naming the CurseForge project and file.
+  It goes into the server pack as a packwiz file and the players' zip as a CurseForge entry. Once Craftoria ships
+  the same project, the build uses Craftoria's copy.
 - **Config lists:** `configLists` in `pack.json` adds entries to string lists in Craftoria's config files (now:
   `framedblocks` in CSC's `WhiteListModList`, so schematics keep framed blocks' data), in both the server pack and the
   players' zip. Only the missing entries are added, so Craftoria's own changes to the file still come through.
@@ -39,7 +42,7 @@ Launch. Every launch brings the pack up to date.
 | Path | What |
 |---|---|
 | `pack.json` | Name, site address, Craftoria repository, entries added to config lists (`configLists`) |
-| `extra/files/` | One Trade Theory jar and one OrbitPerm jar |
+| `extra/files/` | One jar each for Trade Theory, OrbitPerm and the Framed Blocks Building Gadgets Support fork |
 | `extra/pins/` | Mods to raise when Craftoria's are older |
 | `extra/mods/` | Mods Craftoria doesn't ship (packwiz files pointing at CurseForge) |
 | `scripts/build.py` | `check` / `build` / `site` |

@@ -7,10 +7,10 @@
     python scripts/build.py site      # copies pack/ to site/ with the server kit, the page and the zip's redirect
 
 Craftoria (TeamAOF/Craftoria) is a packwiz pack: every release tag holds pack.toml, index.toml and the files they
-list. This pack is that, plus Trade Theory and OrbitPerm from extra/files/, plus pins for dependencies newer than
-Craftoria ships (NeoForge: the highest minimum the bundled jars declare; mods: extra/pins/), plus mods Craftoria doesn't
-have (extra/mods/, packwiz files pointing at CurseForge), plus entries added to lists in Craftoria's config files
-(pack.json's configLists). Settings are in pack.json.
+list. This pack adds Trade Theory, OrbitPerm and our framedbg2support fork from extra/files/, plus pins for dependencies
+newer than Craftoria ships (NeoForge: the highest minimum the bundled jars declare; mods: extra/pins/), plus mods
+Craftoria doesn't have (extra/mods/, packwiz files pointing at CurseForge), plus entries added to lists in Craftoria's
+config files (pack.json's configLists). Settings are in pack.json.
 
 Two outputs. Players: a CurseForge-format zip, Craftoria's own for that release with the bundled and pinned mods
 added as override files, released on GitHub (too big for Pages); Prism imports it from the site's link (a redirect to
@@ -44,6 +44,7 @@ PACK = WORK / "pack"
 SITE = ROOT / "site"
 STATE = ROOT / "state" / "craftoria-tag.txt"
 UA = {"User-Agent": "craftoria-tradetheory-pack-builder"}
+FRAMEDBG2SUPPORT_CURSEFORGE_PROJECT = 1564206
 
 
 def get(url):
@@ -97,7 +98,7 @@ def bundled_jars():
     """Return exactly one jar for each mod maintained alongside the pack."""
     files = ROOT / "extra" / "files"
     jars = []
-    for pattern in ("tradetheory-*.jar", "orbitperm-neoforge-*.jar"):
+    for pattern in ("tradetheory-*.jar", "orbitperm-neoforge-*.jar", "framedbg2support-*.jar"):
         matches = sorted(files.glob(pattern))
         if len(matches) != 1:
             sys.exit(f"extra/files must hold exactly one {pattern}, found {[jar.name for jar in matches]}")
@@ -154,8 +155,15 @@ def build():
                          "hash": d["download"]["hash"], "replacesCurseForgeProject": replaced.get("project-id")})
             theirs.write_text(ours)
 
+    shipped = set()
+    for mod in PACK.glob("mods/*.pw.toml"):
+        project = curseforge_project(mod)
+        if project == FRAMEDBG2SUPPORT_CURSEFORGE_PROJECT:
+            mod.unlink()
+        else:
+            shipped.add(project)
+
     # mods Craftoria doesn't ship (extra/mods/): left out once Craftoria has the same CurseForge project itself
-    shipped = {curseforge_project(f) for f in PACK.glob("mods/*.pw.toml")}
     for extra in extra_mods():
         project = curseforge_project(extra)
         if project in shipped:
@@ -304,6 +312,7 @@ def curseforge():
         if len(manifest["files"]) - len(files) != len(replaced):
             sys.exit(f"pins replace CurseForge projects {sorted(replaced)}, but the manifest lists "
                      f"{len(manifest['files']) - len(files)} of them")
+        files = [f for f in files if f["projectID"] != FRAMEDBG2SUPPORT_CURSEFORGE_PROJECT]
         manifest["files"] = files
         # mods Craftoria doesn't ship: CurseForge entries like theirs (Prism downloads them, or asks for blocked ones)
         listed = {f["projectID"] for f in files}
