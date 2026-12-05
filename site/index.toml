@@ -21437,8 +21437,8 @@ hash = "0c5c9349f1713987b1464ead0ef8b3d295b556fcd9abfe9c3da2bbfe2c1e67a4"
 metafile = true
 
 [[files]]
-file = "mods/framedbg2support-0.5.1.jar"
-hash = "f283c8ea7d7b3b17c6be4918a81bd1f03107a021c7426cd5a87f3c8be1fd8637"
+file = "mods/framedbg2support-0.5.3.jar"
+hash = "b1d867d88a8f3dc062491168c3103600d533a3746a4506d85618a52b05ed669f"
 
 [[files]]
 file = "mods/framedblocks.pw.toml"
