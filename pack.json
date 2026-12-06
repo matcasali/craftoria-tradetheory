@@ -13,5 +13,56 @@
         "framedblocks"
       ]
     }
+  ],
+  "removeFiles": [
+    "kubejs/server_scripts/Mods/Replication/MatterValues.js",
+    "kubejs/server_scripts/Mods/Replication/Recipes.js"
+  ],
+  "fileEdits": [
+    {
+      "note": "Replication: no matter values worked out from recipes (0 turns the calculation off)",
+      "file": "config/replication/replication.toml",
+      "regex": "(?m)^([ \\t]*MAX_RECIPE_DEPTH[ \\t]*=[ \\t]*)\\d+",
+      "replace": "\\g<1>0",
+      "count": 1
+    },
+    {
+      "note": "Replication: the tag of items its matter calculation skips, unused with the calculation off",
+      "file": "kubejs/server_scripts/tags.js",
+      "regex": "(?m)^[ \\t]*// Replication\\r?\\n[ \\t]*e\\.add\\('replication:skip_calculation', \\[[^\\]]*\\]\\);\\r?\\n(?:[ \\t]*\\r?\\n)?",
+      "replace": "",
+      "count": 1
+    },
+    {
+      "note": "Replication: its matter pipe is disabled, so it takes no Cable Facades",
+      "file": "kubejs/server_scripts/tags.js",
+      "regex": "(?m)^[ \\t]*'replication:matter_network_pipe',\\r?\\n",
+      "replace": "",
+      "count": 1
+    },
+    {
+      "note": "Completionist: the Replication trophy quest no longer needs the removed Replication chapter",
+      "file": "config/ftbquests/quests/chapters/completionist.snbt",
+      "regex": "(?m)^[ \\t]*dependencies: \\[\"679ED31B5B1D91DA\"\\]\\r?\\n",
+      "replace": "",
+      "count": 1
+    },
+    {
+      "note": "Completionist: the Replication trophy quest's text, in every language and merged copy",
+      "files": "config/ftbquests/quests/lang/[a-z_]+(\\.snbt|/chapters/[^/]+\\.snbt(_merged)?)",
+      "regex": "(?m)^([ \\t]*)quest\\.7A79DC2CE5CC9DEE\\.quest_subtitle: .*$",
+      "replace": "\\g<1>quest.7A79DC2CE5CC9DEE.quest_desc: [\"someone stole this one, thanks obama!\"]",
+      "min": 6
+    },
+    {
+      "note": "Reliquary: the Tome of Alkahestry and all its recipes off (Reliquary's own switch)",
+      "file": "config/reliquary-common.toml",
+      "regex": "(?m)^([ \\t]*alkahestryTome[ \\t]*=[ \\t]*)false",
+      "replace": "\\g<1>true",
+      "count": 1
+    }
+  ],
+  "removeQuestChapters": [
+    "679ED31B5B1D91DA"
   ]
 }

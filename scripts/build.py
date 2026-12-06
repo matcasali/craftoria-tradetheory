@@ -10,7 +10,8 @@ Craftoria (TeamAOF/Craftoria) is a packwiz pack: every release tag holds pack.to
 list. This pack adds Trade Theory, OrbitPerm and our framedbg2support fork from extra/files/, plus pins for dependencies
 newer than Craftoria ships (NeoForge: the highest minimum the bundled jars declare; mods: extra/pins/), plus mods
 Craftoria doesn't have (extra/mods/, packwiz files pointing at CurseForge), plus entries added to lists in Craftoria's
-config files (pack.json's configLists). Settings are in pack.json.
+config files (pack.json's configLists), plus changes to Craftoria's own files (extra/overrides/, and pack.json's
+removeFiles, fileEdits and removeQuestChapters). Settings are in pack.json.
 
 Two outputs. Players: a CurseForge-format zip, Craftoria's own for that release with the bundled and pinned mods
 added as override files, released on GitHub (too big for Pages); Prism imports it from the site's link (a redirect to
@@ -35,6 +36,7 @@ import tarfile
 import tomllib
 import urllib.request
 import zipfile
+from collections.abc import MutableMapping
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -43,6 +45,7 @@ WORK = ROOT / "work"
 PACK = WORK / "pack"
 SITE = ROOT / "site"
 STATE = ROOT / "state" / "craftoria-tag.txt"
+OVERRIDES = ROOT / "extra" / "overrides"
 UA = {"User-Agent": "craftoria-tradetheory-pack-builder"}
 FRAMEDBG2SUPPORT_CURSEFORGE_PROJECT = 1564206
 
@@ -120,18 +123,27 @@ def build():
     src = next(src.iterdir())   # the tarball's single top folder
     upstream = tomllib.loads((src / "pack.toml").read_text())
     index = tomllib.loads((src / "index.toml").read_text())
-    skipped = 0
+    skipped, recased = 0, 0
+    by_lower = {f.relative_to(src).as_posix().lower(): f for f in src.rglob("*") if f.is_file()}
     for entry in index["files"]:
-        if not (src / entry["file"]).exists():
-            # listed by Craftoria's index but not in their repository: files the game generates (debug output,
-            # merged quest translations) that their index was built with; packwiz refresh leaves them out
-            skipped += 1
-            continue
+        source = src / entry["file"]
+        if not source.is_file():
+            # their index names some files in another case than their repository (chapters/completionist.snbt for
+            # Completionist.snbt): their CurseForge zip uses the index's name, and so does this pack
+            source = by_lower.get(entry["file"].lower())
+            if source is None:
+                # listed by Craftoria's index but not in their repository: files the game generates (debug output,
+                # merged quest translations) that their index was built with; packwiz refresh leaves them out
+                skipped += 1
+                continue
+            recased += 1
         target = PACK / entry["file"]
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(src / entry["file"], target)
+        shutil.copy2(source, target)
     if skipped:
         print(f"  skipped {skipped} files Craftoria's index lists but its repository doesn't hold (generated ones)")
+    if recased:
+        print(f"  {recased} files taken from a repository file named in another case than in Craftoria's index")
     shutil.copy2(src / "index.toml", PACK / "index.toml")   # packwiz refresh rewrites it from what's in the folder
     ignore = (src / ".packwizignore").read_text() if (src / ".packwizignore").exists() else ""
     # our own jars are files of the pack (Craftoria's rules leave jars out of mods/)
@@ -184,6 +196,9 @@ def build():
         if edited != text:
             target.write_text(edited, encoding="utf-8")
             print(f"  {edit['file']}: {edit['key']} + {', '.join(edit['add'])}")
+
+    # our changes to Craftoria's own files: extra/overrides/, removeFiles, fileEdits, removeQuestChapters
+    edit_pack_files(FolderFiles(PACK), "the server pack")
 
     # sides. Craftoria's files say "both" or, written by Prism's tools, nothing ('' is invalid for packwiz): resource
     # and shader packs only matter to players; client-only mods are the ones its server installer skips
@@ -286,6 +301,141 @@ def add_to_toml_list(text, key, values, where):
     return text[:end] + "".join(f'{separator}"{v}"' for v in missing) + text[end:]
 
 
+class FolderFiles(MutableMapping):
+    """A folder's files as {relative path: bytes}, for edit_pack_files."""
+
+    def __init__(self, root):
+        self.root = root
+
+    def __getitem__(self, path):
+        f = self.root / path
+        if not f.is_file():
+            raise KeyError(path)
+        return f.read_bytes()
+
+    def __setitem__(self, path, data):
+        f = self.root / path
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(data)
+
+    def __delitem__(self, path):
+        f = self.root / path
+        if not f.is_file():
+            raise KeyError(path)
+        f.unlink()
+
+    def __iter__(self):
+        return iter(sorted(f.relative_to(self.root).as_posix() for f in self.root.rglob("*") if f.is_file()))
+
+    def __len__(self):
+        return sum(1 for _ in self)
+
+
+def edit_pack_files(files, where):
+    """Changes Craftoria's files for this pack, the same way in both outputs ({files}: {path: bytes}, paths as in the
+    instance): pack.json's removeFiles deleted, its fileEdits made, its removeQuestChapters removed with their
+    translations, then extra/overrides/ added (replacing Craftoria's file at the same path). Exits when Craftoria's
+    files no longer are what an entry expects, so nothing is published half changed."""
+    for path in CONFIG.get("removeFiles", []):
+        if path not in files:
+            sys.exit(f"removeFiles: {where} has no {path} any more")
+        del files[path]
+        print(f"  removed {path}")
+    for edit in CONFIG.get("fileEdits", []):
+        file_edit(files, edit, where)
+    for chapter in CONFIG.get("removeQuestChapters", []):
+        remove_quest_chapter(files, chapter, where)
+    added = 0
+    for f in sorted(OVERRIDES.rglob("*")):
+        if f.is_file():
+            files[f.relative_to(OVERRIDES).as_posix()] = f.read_bytes()
+            added += 1
+    print(f"  {added} files from extra/overrides")
+
+
+def file_edit(files, edit, where):
+    """A fileEdits entry: {regex} replaced by {replace} (Python's re.sub) in {file}, or in every file whose path
+    matches the regex {files} whole; exactly {count} times, or at least {min} times (default 1), in all."""
+    pattern = re.compile(edit["regex"])
+    if "file" in edit:
+        if edit["file"] not in files:
+            sys.exit(f"fileEdits: {where} has no {edit['file']} any more")
+        targets = [edit["file"]]
+    else:
+        paths = re.compile(edit["files"])
+        targets = [path for path in files if paths.fullmatch(path)]
+    total = 0
+    for path in targets:
+        text = files[path].decode("utf-8")
+        edited, n = pattern.subn(edit["replace"], text)
+        if n:
+            files[path] = edited.encode("utf-8")
+            total += n
+    if "count" in edit:
+        wrong, expected = total != edit["count"], edit["count"]
+    else:
+        wrong, expected = total < edit.get("min", 1), f"at least {edit.get('min', 1)}"
+    if wrong:
+        sys.exit(f"fileEdits ({edit.get('note', edit['regex'])}): {total} matches in {where}, expected {expected}")
+    print(f"  {edit.get('file', edit.get('files'))}: {total} edits ({edit.get('note', '')})")
+
+
+QUESTS = "config/ftbquests/quests/"
+
+
+def remove_quest_chapter(files, chapter_id, where):
+    """Removes the FTB Quests chapter {chapter_id}: its file, its translation files and its entries in the other
+    translation files (merged copies included). Exits if another quest file still names the chapter or one of its
+    quests, tasks or rewards (a dependency to remove with a fileEdits entry first)."""
+    chapters = [p for p in files if p.startswith(QUESTS + "chapters/") and p.endswith(".snbt")]
+    found = [p for p in chapters if f'id: "{chapter_id}"' in files[p].decode("utf-8")]
+    if len(found) != 1:
+        sys.exit(f"removeQuestChapters: {where} has {len(found)} chapters with the id {chapter_id}")
+    text = files[found[0]].decode("utf-8")
+    name = re.search(r'(?m)^\s*filename: "([^"]+)"', text)
+    ids = set(re.findall(r'\bid: "([0-9A-F]{16})"', text))   # the chapter's and everything in it (not its group)
+    del files[found[0]]
+    lang = QUESTS + "lang/"
+    split = re.compile(rf"{re.escape(name.group(1) if name else found[0].rsplit('/', 1)[-1][:-5])}\.snbt(_merged)?",
+                       re.IGNORECASE)
+    removed = [p for p in files if p.startswith(lang) and "/chapters/" in p and split.fullmatch(p.rsplit("/", 1)[-1])]
+    for p in removed:
+        del files[p]
+    entries = 0
+    # translation files and their merged copies; not lang/recovery/ (the lang splitter's notes, which nothing reads)
+    for p in [p for p in files if p.startswith(lang) and not p.startswith(lang + "recovery/")
+              and p.endswith((".snbt", ".snbt_merged"))]:
+        edited, n = drop_lang_entries(files[p].decode("utf-8"), ids)
+        if n:
+            files[p] = edited.encode("utf-8")
+            entries += n
+    for p in files:
+        if p.startswith(QUESTS) and not p.startswith(lang) and p.endswith(".snbt"):
+            left = sorted(i for i in ids if i in files[p].decode("utf-8"))
+            if left:
+                sys.exit(f"removeQuestChapters: {p} in {where} still names {', '.join(left)} of chapter {chapter_id}")
+    print(f"  quest chapter {chapter_id} removed: {found[0]}, {len(removed)} translation files, {entries} entries "
+          f"in the others")
+
+
+def drop_lang_entries(text, ids):
+    """An FTB Quests translation file (one key per line, a list value until its closing line) without the entries of
+    the quest objects {ids}; and how many were dropped."""
+    key = re.compile(r"^[ \t]*[a-z_]+\.([0-9A-F]{16})\.")
+    out, dropped, skipping = [], 0, False
+    for line in text.splitlines(keepends=True):
+        if skipping:
+            skipping = line.strip() != "]"
+            continue
+        m = key.match(line)
+        if m and m.group(1) in ids:
+            dropped += 1
+            skipping = line.rstrip().endswith("[")
+            continue
+        out.append(line)
+    return "".join(out), dropped
+
+
 def craftoria_curseforge_zip(src):
     """The URL of Craftoria's own CurseForge pack for this release (its server installer's modpackUrl)."""
     config = (src / "server_files" / "server-setup-config.yaml").read_text(encoding="utf-8")
@@ -327,18 +477,26 @@ def curseforge():
             sys.exit(f"expected one NeoForge loader in Craftoria's manifest, found {manifest['minecraft']['modLoaders']}")
         neoforge[0]["id"] = "neoforge-" + built["versions"]["neoforge"]
         z.writestr("manifest.json", json.dumps(manifest, indent=2))
-        # the same config list entries as the server's pack (configLists)
-        edits = {f"{overrides}/{e['file']}": e for e in CONFIG.get("configLists", [])}
+        # the instance's files (overrides), changed like the server pack's
+        prefix = f"{overrides}/"
+        infos, instance = {}, {}
         for info in src.infolist():
             if info.filename == "manifest.json":
                 continue
-            data = src.read(info)
-            edit = edits.pop(info.filename, None)
-            if edit:
-                data = add_to_toml_list(data.decode("utf-8"), edit["key"], edit["add"], info.filename).encode("utf-8")
-            z.writestr(info, data)
-        for name, edit in edits.items():   # a file Craftoria's zip doesn't carry: the server pack's edited copy
-            z.write(PACK / edit["file"], name)
+            if info.filename.startswith(prefix) and not info.is_dir():
+                infos[info.filename[len(prefix):]] = info
+                instance[info.filename[len(prefix):]] = src.read(info)
+            else:
+                z.writestr(info, src.read(info))
+        for e in CONFIG.get("configLists", []):   # the same config list entries as the server's pack
+            if e["file"] in instance:
+                instance[e["file"]] = add_to_toml_list(instance[e["file"]].decode("utf-8"), e["key"], e["add"],
+                                                       prefix + e["file"]).encode("utf-8")
+            else:   # a file Craftoria's zip doesn't carry: the server pack's edited copy
+                instance[e["file"]] = (PACK / e["file"]).read_bytes()
+        edit_pack_files(instance, "the players' pack")
+        for name, data in instance.items():
+            z.writestr(infos.get(name) or prefix + name, data)
         for jar in jars:
             z.write(jar, f"{overrides}/mods/{jar.name}")
         for pin in built["pins"]:

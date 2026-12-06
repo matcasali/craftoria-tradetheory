@@ -23,6 +23,21 @@ Launch. Every launch brings the pack up to date.
 - **Config lists:** `configLists` in `pack.json` adds entries to string lists in Craftoria's config files (now:
   `framedblocks` in CSC's `WhiteListModList`, so schematics keep framed blocks' data), in both the server pack and the
   players' zip. Only the missing entries are added, so Craftoria's own changes to the file still come through.
+- **Changes to Craftoria's own files** (both outputs): files in `extra/overrides/` are added at the same path, replacing
+  Craftoria's; `pack.json`'s `removeFiles` deletes files, `fileEdits` makes regex replacements (each entry says how many
+  it expects) and `removeQuestChapters` removes an FTB Quests chapter with its translations. When Craftoria's files no
+  longer match an entry, the build stops and publishes nothing: update the entry.
+- **Replication** stays installed (its replica ore is in the world, and replica ingots make Craftoria's Infinity Cell
+  Housing) but its matter values, machines and quest chapter are off, and so is all of Applied Replicatics. The
+  disabled items are listed in `extra/overrides/kubejs/startup_scripts/TradeTheory/DisabledItems.js`: no recipes, no
+  placing or using, hidden from EMI, and a red "Disabled in this pack" tooltip on copies players already have.
+- **Reliquary's Tome of Alkahestry** is off the same way, and Reliquary's own switch (`pack.json`) turns off its
+  alkahestry recipes.
+- **Artifacts' Everlasting Beef and Eternal Steak** (infinite food) are off the same way: they can't be eaten.
+  Craftoria's `config/artifacts/*.toml` has no effect, because Reliquified Artifacts stops Artifacts from reading it.
+- **File name case:** Craftoria's index names some files in another case than its repository (quest chapters such as
+  `chapters/completionist.snbt` for `Completionist.snbt`, reward tables). The build takes those files under the index's
+  name, as Craftoria's CurseForge zip has them.
 - **Dependencies:** the pack keeps Craftoria's NeoForge version unless a bundled mod declares a higher minimum.
   Mods in `extra/pins/` replace Craftoria's copies only while Craftoria's are older.
 - **Players (now):** a CurseForge-format zip: Craftoria's own for the release, with bundled mods and pins added as
@@ -41,7 +56,8 @@ Launch. Every launch brings the pack up to date.
 ## Layout
 | Path | What |
 |---|---|
-| `pack.json` | Name, site address, Craftoria repository, entries added to config lists (`configLists`) |
+| `pack.json` | Name, site address, Craftoria repository, entries added to config lists (`configLists`), changes to Craftoria's files (`removeFiles`, `fileEdits`, `removeQuestChapters`) |
+| `extra/overrides/` | Files added to the instance (or replacing Craftoria's): our KubeJS scripts, the Replication trophy |
 | `extra/files/` | One jar each for Trade Theory, OrbitPerm and the Framed Blocks Building Gadgets Support fork |
 | `extra/pins/` | Mods to raise when Craftoria's are older |
 | `extra/mods/` | Mods Craftoria doesn't ship (packwiz files pointing at CurseForge) |
