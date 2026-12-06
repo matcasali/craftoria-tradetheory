@@ -4681,8 +4681,16 @@ file = "config/ftbquests/quests/chapters/bosses.snbt"
 hash = "e9e0782c8f7f25805e75fcb16db72c20012963f9a23642f587fd05698096b1dc"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/completionist.snbt"
+hash = "1ba9c54093a3523ff9c04b298e84bacaaae0d84f24c8c40570bf189ae94f9bdf"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/core.txt"
 hash = "3d013efb8fe1e7c8e297050a3c33fb11654600c15615f992ec5fac08c59103f3"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/create.snbt"
+hash = "5f9eb4ea8ba89948e54345046574d7ac493b47b274ba19565d7f66644ee68453"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/endgame.snbt"
@@ -4721,6 +4729,10 @@ file = "config/ftbquests/quests/chapters/just_dire_things.snbt"
 hash = "2fc12095a4b49194ef7eb0a1c7ed09e40e713d6cc64bb9b7a9a4cf3c50e3d663"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/mekanism.snbt"
+hash = "83783ed150c110ec853fd2ea578ee28ff511cf807c77202b3571cef4f687921d"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/mekanism_generators.snbt"
 hash = "9d56fefab58d3b85b0f6dc0303fa31449529524668ff517dfb9600909b9d5d45"
 
@@ -4749,12 +4761,28 @@ file = "config/ftbquests/quests/chapters/neo_vitae.snbt"
 hash = "d445e4c1f6b78c8cfa8cab5b1915f46255af9e6d44fa2f61ffa5b164842b3bbd"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/occultism.snbt"
+hash = "a2291adf8cc785834c5cad58f63bc63bab0faa869e133b64869144c83fe69f74"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/pneumaticcraft.snbt"
+hash = "7727882b3ec1068d4643419b3894ab9a4610954db3eb54405188af229becda0d"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/powah.snbt"
+hash = "e92a898643a9abf2dad1c10a4c6d6fb78d5d155a4487589e59ff0256ed2616fb"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/relics_and_artifacts.snbt"
 hash = "a158edce86e094230595f0ec27157b7b39cabbd55777a57440d6b2e30b43686e"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/replication.snbt"
-hash = "268a3d431cbccef4b626bb9e06500e94c6b112dcb7311a0e5c0e409d53b12076"
+file = "config/ftbquests/quests/chapters/theurgy.snbt"
+hash = "3797063aa6ed274db2fa183633317327ca5210d723fadfe2dd667ef962631433"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/welcome.snbt"
+hash = "67256ab5ace5a5423d9e7edac5aaa78e0415aafdd2987eccae87dc24b920bd2e"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -4762,7 +4790,7 @@ hash = "36da5c47357f45c88c331e4c950c986bc9676071be48ff12172001cfa0de94be"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "64e73c7b75cfb4ecb1e38c43581cec8eeba4d55d74ecbdb2daca02aaab2d38fe"
+hash = "49f2a1f06e1a12dd5db9273d269abca4a7f6e0015505316d670d155a3895ad63"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/Applied Energistics.snbt"
@@ -4802,7 +4830,11 @@ hash = "2b7d0f120f693602fd8f2aa22e54d0768781e514281d985f200f01874016de0e"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/completionist.snbt"
-hash = "a5be42eeabc07c7a0245b00ff463bdbebe55b5e615bf75d241d1f212730f7076"
+hash = "c588c77af6c319b09ccb65b13a2d0764b1922dbfe4dae5769abc772e072a891e"
+
+[[files]]
+file = "config/ftbquests/quests/lang/en_us/chapters/create.snbt"
+hash = "35bcc8310957466c3f0a8496e28545cd5408193b682dce4b81eda97a014a1655"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/endgame.snbt"
@@ -4853,6 +4885,10 @@ file = "config/ftbquests/quests/lang/en_us/chapters/neo_vitae.snbt"
 hash = "0e3075b19300d0eac5ff6dc75e20d9191b369b36723dc2567306baeb19f3ab8f"
 
 [[files]]
+file = "config/ftbquests/quests/lang/en_us/chapters/occultism.snbt"
+hash = "01a5411a0bb9e5b4e06d8bae16ab6f43e4e1146a55d7da8fb394078dcc079693"
+
+[[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/organized_storage.snbt"
 hash = "1401b08c430cc7da32c4801c8985a13a18508e3953a16b8bb1f47a95b92e3a4a"
 
@@ -4861,12 +4897,16 @@ file = "config/ftbquests/quests/lang/en_us/chapters/personal_storage.snbt"
 hash = "8f4d30d219f6ff37ca30cca329162d1776005c2307baaef170f1de2b7a22265a"
 
 [[files]]
+file = "config/ftbquests/quests/lang/en_us/chapters/pneumaticcraft.snbt"
+hash = "ed881dcba25464756803567134233c46770ab41619bd11fcf3c2dd1fec44147a"
+
+[[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/powah.snbt"
 hash = "52ecf3c432c9f86a76d268e3bc906fe60b28b525ad7fcb42304f5d3baf35556b"
 
 [[files]]
-file = "config/ftbquests/quests/lang/en_us/chapters/replication.snbt"
-hash = "8e6e110601eb0e0bb47ac2501f549b2ff0708025d5f332833d4641e1d601d412"
+file = "config/ftbquests/quests/lang/en_us/chapters/theurgy.snbt"
+hash = "6a21700156d8c98d49cc8e0bb51d29f74543f0aaf20fb6c22eb3002d6db50e65"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/welcome.snbt"
@@ -4882,7 +4922,7 @@ hash = "42ba64e3d665047d84a3548513a17b97f39b575a6af1df7a8ccc8c9445398b4d"
 
 [[files]]
 file = "config/ftbquests/quests/lang/es_es.snbt"
-hash = "afd8798b9fe464d16875d9401cb41251d722b239bc3a70a00948f7fa4ed5678e"
+hash = "112d33f9f0698a3745412fe519d5a64507a877d13b96a29ffe43358f19349a2b"
 
 [[files]]
 file = "config/ftbquests/quests/lang/es_es/chapters/Applied Energistics.snbt"
@@ -4921,6 +4961,10 @@ file = "config/ftbquests/quests/lang/es_es/chapters/bosses.snbt"
 hash = "fc3e1e0adb7533a82b9784832cf8e7cb8d57ea342c2e42b974e6ce7c0fb5e074"
 
 [[files]]
+file = "config/ftbquests/quests/lang/es_es/chapters/completionist.snbt"
+hash = "8652075f6f0236adb7277497c560991426b55fa96b1bb82996ab962daf1f5702"
+
+[[files]]
 file = "config/ftbquests/quests/lang/es_es/chapters/endgame.snbt"
 hash = "74fee200b659785991b7a7fa04a85c118d2cffc37d6252c614ab84ae8e6c458e"
 
@@ -4957,6 +5001,10 @@ file = "config/ftbquests/quests/lang/es_es/chapters/monster_mayhem.snbt"
 hash = "02fae2db17db99296fe09509ed8150a382d20a09c6a45547d32fe00e29110a64"
 
 [[files]]
+file = "config/ftbquests/quests/lang/es_es/chapters/occultism.snbt"
+hash = "44aa17310d72406a910a0d2438b70e4a7f5aff887ff9119693747e30f219a426"
+
+[[files]]
 file = "config/ftbquests/quests/lang/es_es/chapters/organized_storage.snbt"
 hash = "b91acba798da3fb3bae106a02acdc0fd985727b7e532335a7934ed05e86435a4"
 
@@ -4965,8 +5013,20 @@ file = "config/ftbquests/quests/lang/es_es/chapters/personal_storage.snbt"
 hash = "62c6b99280cfabd136baa7d8901da376bc8fb32991bb9f74ce31027afab4e029"
 
 [[files]]
-file = "config/ftbquests/quests/lang/es_es/chapters/replication.snbt"
-hash = "6f081e8d1648444a6bb828bac129a4edcef36d6f805bc76c6828015fc9f10d08"
+file = "config/ftbquests/quests/lang/es_es/chapters/pneumaticcraft.snbt"
+hash = "59c506d5fb297025aaa1c03ab730e02bbc315ce9423757571b02baacdaf93a2e"
+
+[[files]]
+file = "config/ftbquests/quests/lang/es_es/chapters/powah.snbt"
+hash = "2f29c9cccc9aa9359d9914f0d65aac499f99a22819f1cb7fb22e67e681929fe4"
+
+[[files]]
+file = "config/ftbquests/quests/lang/es_es/chapters/theurgy.snbt"
+hash = "0755a7217c8c23868cd2232925c65f3644cb3577b79793860e665dbdb8bf8bd9"
+
+[[files]]
+file = "config/ftbquests/quests/lang/es_es/chapters/welcome.snbt"
+hash = "3856a3d108f9cb6ce0b17353fc2277ff268b5aa32f9204d8bf216b0e9ee63067"
 
 [[files]]
 file = "config/ftbquests/quests/lang/es_es/file.snbt"
@@ -4978,7 +5038,7 @@ hash = "8a36ff9a950edef5a23eece0934469e79b4209f685a0badce22d7f95b5f9164d"
 
 [[files]]
 file = "config/ftbquests/quests/lang/pt_br.snbt"
-hash = "1e9038190b39f9f19e509cfd251c0be15171ab8e1516cfec104a6b1c0079f9bc"
+hash = "847070784de74b486c77caf454972741f6266e45b6403078d90631d5e64f516e"
 
 [[files]]
 file = "config/ftbquests/quests/lang/pt_br/chapters/applied_energistics.snbt"
@@ -4994,7 +5054,7 @@ hash = "35d6fb2064cf4a754fc57c855b71f5232e3aa35be9cac06c6b5475e987707f4f"
 
 [[files]]
 file = "config/ftbquests/quests/lang/pt_br/chapters/completionist.snbt"
-hash = "85049dc55931f2f2104039421f4feea4093bd772a4cd732a44c8cd7304d9706e"
+hash = "5088d1305ee89e84b9a7f1e57e50b43d33f5f7364bf01b9a69717f1f9be2e1c3"
 
 [[files]]
 file = "config/ftbquests/quests/lang/pt_br/chapters/create.snbt"
@@ -5057,10 +5117,6 @@ file = "config/ftbquests/quests/lang/pt_br/chapters/powah.snbt"
 hash = "01ad6506106a002c67ea001069588910053fea656977272227b2991d748eeeeb"
 
 [[files]]
-file = "config/ftbquests/quests/lang/pt_br/chapters/replication.snbt"
-hash = "e0eea7b144b568d17d62a9540f9589b1ee77cc3914152239924348c7e959b391"
-
-[[files]]
 file = "config/ftbquests/quests/lang/pt_br/chapters/theurgy.snbt"
 hash = "c75295511d1bea0a3234339e5244b8f6fb33040c8f50b4f218ac9dac1e5c8c2f"
 
@@ -5075,6 +5131,66 @@ hash = "dd540af532d27b32120b2118a929af07a586f127e2c830a63ae731df14b86fbe"
 [[files]]
 file = "config/ftbquests/quests/lang/pt_br/reward_table.snbt"
 hash = "a36692b739d6e4363eaf60daaca8b0abc183d202c3212fbc01211648f4db00fb"
+
+[[files]]
+file = "config/ftbquests/quests/reward_tables/0414572b7c36f04f.snbt"
+hash = "a6efa307dfd0dd2d7de33041d267dc3b22d8195b05c636e53760c1d5e0fcd04d"
+
+[[files]]
+file = "config/ftbquests/quests/reward_tables/0df6ebf90213bf49.snbt"
+hash = "133d151b998aa20baae4bda0f79dcd3ab619bfa5073d43cf7c26549b594f0857"
+
+[[files]]
+file = "config/ftbquests/quests/reward_tables/1cd342fedcdf6159.snbt"
+hash = "9bcf4c3aa01b98eea8701473ae68ddeeb2f25a12e305021a016a50ab2cb6611e"
+
+[[files]]
+file = "config/ftbquests/quests/reward_tables/1d192da13a51fb61.snbt"
+hash = "922bc3fcb54d466a4bd4101a3fe270edb350dd4b19f7ee5971e10d31155f8ab2"
+
+[[files]]
+file = "config/ftbquests/quests/reward_tables/1d6f040d6822fc7f.snbt"
+hash = "21e2d80ea852a53c93c39c3fabd8b0ff3fc29ef8532c9244487834ab7bd803f2"
+
+[[files]]
+file = "config/ftbquests/quests/reward_tables/28958de08ada052a.snbt"
+hash = "d530fb0ced82012db969c4a21276725acb8bf5bcfd50d41ea9d8753a524166c1"
+
+[[files]]
+file = "config/ftbquests/quests/reward_tables/2c400654e7b41b6a.snbt"
+hash = "4381e7d9cb738d4496aaabb42e6e717bbace2a95d20ccb09269ab6605e4278b4"
+
+[[files]]
+file = "config/ftbquests/quests/reward_tables/303299c956ca9c80.snbt"
+hash = "2aacf0a88dfcf94a882b0f7841c9d335b53c43194436868b15bdf8544e5a01a0"
+
+[[files]]
+file = "config/ftbquests/quests/reward_tables/3d4d6e8e82099676.snbt"
+hash = "c858fb921098fdeca9ce41177bfd7776f301dbfef1780d7bda940070c67f6d72"
+
+[[files]]
+file = "config/ftbquests/quests/reward_tables/454e88165c7b2106.snbt"
+hash = "01a73eb1dfd77750d60a3889125850269830975ea3b2fff4c991fce344ca1807"
+
+[[files]]
+file = "config/ftbquests/quests/reward_tables/47fed5ac73cdb8bf.snbt"
+hash = "88a63b6140720e4511d7a7e6d915d09d28fbebc891d202d7c53f3ccc6e8809d7"
+
+[[files]]
+file = "config/ftbquests/quests/reward_tables/55c75a71a401f6f9.snbt"
+hash = "ce05c780394d3bc0503d0cea684610666dfbb2b4ca74c6a99b03abdb650d9d98"
+
+[[files]]
+file = "config/ftbquests/quests/reward_tables/59c15b9d0f7ed5e1.snbt"
+hash = "42fb6864e2301d52a4d42b3791e82308d869956ad2515957e203ff1fb4a0fb6a"
+
+[[files]]
+file = "config/ftbquests/quests/reward_tables/769c9aec3db2fa42.snbt"
+hash = "5152ea16ede92f5a2fc1fa9d585207ea6de75b014b6fb53f84e6a1300ed99fca"
+
+[[files]]
+file = "config/ftbquests/quests/reward_tables/7d1f93d6860d4667.snbt"
+hash = "8919340842225f2db6a5489212459f8169a243df78e8732570c7d8a800625586"
 
 [[files]]
 file = "config/ftbteams-server.snbt"
@@ -6310,7 +6426,7 @@ hash = "a10c40b00cc098ebd264bf4383df1f14b89992b836917890f7e5add742937ee2"
 
 [[files]]
 file = "config/reliquary-common.toml"
-hash = "4136fac199391738364ed9fb00884a5e3201ee0c5d96020fb058481ad645019c"
+hash = "8fdb16ca56c4f480bb7e4720937214ae86fd2b26267d09014554cc6822582212"
 
 [[files]]
 file = "config/reliquified_ars_nouveau/glyph_multicast.toml"
@@ -6694,7 +6810,7 @@ hash = "90982aa240c65c9a263a53dcf19677c78584c826b3d9982987dc66a12f0b1db5"
 
 [[files]]
 file = "config/replication/replication.toml"
-hash = "7adb6cf2d71e58877a7045527af8d99af96284de651fb361baec9bcb380ea4e8"
+hash = "2de258365fbd350554457654de73aeb73ab25c4b5db28e1750544c5aff6409f1"
 
 [[files]]
 file = "config/resourceful-config-web.json"
@@ -19069,6 +19185,10 @@ file = "kubejs/client_scripts/Lang/en_us.js"
 hash = "da10b7af964955b730a8379d8f44bc14ba9cf6313d8bb343a61e83b8dada467e"
 
 [[files]]
+file = "kubejs/client_scripts/TradeTheory/DisabledItems.js"
+hash = "5b28993910a89b55adaec65859b9be426c526ff1e2c41c345acf4b5f47de86f9"
+
+[[files]]
 file = "kubejs/client_scripts/init.js"
 hash = "885acd7e5602fadf17dba45c9442f9348625c3731310c6e22770233954267502"
 
@@ -19962,7 +20082,7 @@ hash = "f6fdc1cb21a5c970f03c72289c3d95289a27e413747a1e21457cf2e8218f2d09"
 
 [[files]]
 file = "kubejs/data/trofers/trofers/trophies/replication.json"
-hash = "22ee6146d7d6bea357539ae290ef6fb7c6ed2b45bc8ccf3051fbdce38d3a0c78"
+hash = "43a29c3fe90feef6260f05f193448fd0e42270a700e11f3cf33cd9586a873306"
 
 [[files]]
 file = "kubejs/data/trofers/trofers/trophies/scylla.json"
@@ -20297,20 +20417,16 @@ file = "kubejs/server_scripts/Mods/Rechiseled/Compat.js"
 hash = "1498944fa20870aca4821cddf76dcc86f7298f0816485c364ac5e6086a3271a8"
 
 [[files]]
-file = "kubejs/server_scripts/Mods/Replication/MatterValues.js"
-hash = "65bbf9ab50d2d3a9d882e6834d634566cbfc140678a3b0ff8ba3b5e35626d22a"
-
-[[files]]
-file = "kubejs/server_scripts/Mods/Replication/Recipes.js"
-hash = "9fc5691360bfb4da32b143f96e46f74397dea7afb9dd4e81fd06f5c6795f67d4"
-
-[[files]]
 file = "kubejs/server_scripts/Mods/SophisticatedStorage/Recipes.js"
 hash = "2241fe128b23f1e69a743ca3fc84356b87c44e003c6a350930e8643387795c67"
 
 [[files]]
 file = "kubejs/server_scripts/Mods/XyCraft/Recipes.js"
 hash = "7b8881ca8bbb426755fd8d5907052713377c87b91b51b3376ba159d9a2570251"
+
+[[files]]
+file = "kubejs/server_scripts/TradeTheory/DisabledItems.js"
+hash = "8ec2920682c8e66bc7b14987dfd13c7d84d767b7525cdbe5857ab1fd89bf0244"
 
 [[files]]
 file = "kubejs/server_scripts/first_join.js"
@@ -20350,7 +20466,7 @@ hash = "73ad043873f11da31f92ecd2ffbdc9d945e39ca599b4da08d2ad5c92e5b3f6b6"
 
 [[files]]
 file = "kubejs/server_scripts/tags.js"
-hash = "210e5f5ba377bd1fa45039e1908515dd9cada14cbb6f833e529c1a46a2d8d2ff"
+hash = "af60a5f59d38f19382d4ce3a62b27d184600e5c59395bd8961db206c85b722fe"
 
 [[files]]
 file = "kubejs/server_scripts/trophies.js"
@@ -20451,6 +20567,10 @@ hash = "fabb647a1345941f781dc9c425fef04871058b66f3c368610a4ac524781aad79"
 [[files]]
 file = "kubejs/startup_scripts/Globals.js"
 hash = "140fdb26a63fbd5300962dde5283283ed0d1d3563ff52bf7b11258d0f5ca9c68"
+
+[[files]]
+file = "kubejs/startup_scripts/TradeTheory/DisabledItems.js"
+hash = "21acaa57587d4e3d114e31e5f69742e2e3c2186072f5408c4273a6f55ac01bf1"
 
 [[files]]
 file = "kubejs/startup_scripts/blocks.js"
@@ -21437,8 +21557,8 @@ hash = "0c5c9349f1713987b1464ead0ef8b3d295b556fcd9abfe9c3da2bbfe2c1e67a4"
 metafile = true
 
 [[files]]
-file = "mods/framedbg2support-0.5.3.jar"
-hash = "b1d867d88a8f3dc062491168c3103600d533a3746a4506d85618a52b05ed669f"
+file = "mods/framedbg2support-0.5.6.jar"
+hash = "f13bb74792e22d50138ed4d7424f8cf267b0e049c3d150c3cd11bcde2b8c75fd"
 
 [[files]]
 file = "mods/framedblocks.pw.toml"

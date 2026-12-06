@@ -15,7 +15,6 @@
 	chapter.40CEA39FE5F5225D.title: "Mekanism"
 	chapter.5A3894BACC5E8994.title: "Theurgy"
 	chapter.5BF964A2F3CAA6E8.title: "Transportation"
-	chapter.679ED31B5B1D91DA.title: "Replication"
 	chapter.6A5B4531418CC297.title: "Modern Industrialization"
 	chapter.70FFEE37C7ABD690.title: "Applied Energistics"
 	chapter.7269FD2B5B0F0424.title: "Occultism"
@@ -1193,14 +1192,6 @@
 		"Querrás tener un suministro decente de él."
 	]
 	quest.1CD1F5A08AE6E557.quest_subtitle: "Brillando en las profundidades"
-	quest.1CD404EA948FF868.quest_desc: [
-		"Usando esta &bmáquina&r podrás &6transformar&r cualquier objeto con valores de materia en &dMateria."
-		""
-		"Notarás que al &6pasar el cursor&r sobre ciertos objetos, tendrán &9Valores de Materia&r añadidos."
-		""
-		"Los valores exactos se pueden ver manteniendo la tecla &6Shift&r mientras pasas el cursor sobre dicho objeto."
-	]
-	quest.1CD404EA948FF868.quest_subtitle: "Transforma objetos en &dMateria"
 	quest.1D249BAAD819E83F.quest_desc: [
 		"Esta máquina &6convierte&r &bEnergía Forge&r (&9compatible con RF y muchas otras energías de mods&r) en &7aire comprimido&r. "
 		""
@@ -1579,12 +1570,6 @@
 	]
 	quest.24A4F1AA0BFFE867.quest_subtitle: "Se está poniendo &cCaliente&r Aquí Adentro"
 	quest.24A4F1AA0BFFE867.title: "Horno Eléctrico"
-	quest.24A9E9A5E3B7B041.quest_desc: [
-		"La &aCámara de Identificación&r &6escaneará&r objetos para conocer sus valores de materia y almacenarlos en &cchips&r. "
-		""
-		"Esos &cChips&r pueden almacenarse en el &bAlmacén de Chips&r y estarán disponibles para la red."
-	]
-	quest.24A9E9A5E3B7B041.quest_subtitle: "¿Pasaporte por favor!"
 	quest.24AE78EE11D2AFFD.title: "Fragmentos"
 	quest.24B44DAA8C43CF11.quest_desc: [
 		"El &bConfigurador&r funciona no solo como llave inglesa, sino como herramienta para &6configurar&r casi cualquier tipo de &aentrada y &csalida&r."
@@ -1716,8 +1701,6 @@
 	]
 	quest.28A35996DE62CFA0.quest_subtitle: "Almacenamiento mayor \\& Inalámbrico"
 	quest.28A35996DE62CFA0.title: "¿Solo 10k? ¿Dónde inalámbrico?"
-	quest.28EB489B44A05070.quest_desc: ["Los &aReplicadores&r usarán la &dMateria&r almacenada en tanques para replicar ítems desde cero y enviarlos de vuelta al &bterminal&r."]
-	quest.28EB489B44A05070.quest_subtitle: "Usa materia almacenada para crear ítems."
 	quest.2909AE63FA355344.quest_desc: [
 		"Algunas &bmisiones&r tendrán recompensa de &bCódice T3&r &8(Entrada de Códice Antiguo)&r."
 		""
@@ -2896,7 +2879,6 @@
 		"¿Listo para ser un ocultista?"
 	]
 	quest.448D7A215A175817.quest_subtitle: "Rituales y Espíritus"
-	quest.44ABC5C2552BF034.quest_subtitle: "Almacena materia para el &aDesintegrador"
 	quest.44B09234621BDBA6.quest_desc: ["Este &6especial&r &bpico,&r aunque muy &6frágil&r, te permitirá &6recolectar&r materiales del Otro Mundo, como &bIesnium&r, más eficientemente."]
 	quest.44B09234621BDBA6.quest_subtitle: "Pico del Sueño del Demonio"
 	quest.44D8D30BCD48C4C9.quest_desc: [
@@ -2906,13 +2888,6 @@
 	]
 	quest.44D8D30BCD48C4C9.title: "Circuito de Control Élite"
 	quest.45013F74F5B4A93E.quest_desc: ["Esta Vara puede localizar materiales &9Raros&r."]
-	quest.4513758183EFECE7.quest_desc: [
-		"&aReplicación&r es un mod técnico que te permite &6replicar&r recursos de tipos similares. "
-		""
-		"Puedes transformar &etierra&r en &8piedra&r pero no puedes transformar &etierra&r en &bdiamantes&r."
-	]
-	quest.4513758183EFECE7.quest_subtitle: "Convierte &dMateria&r en casi cualquier cosa."
-	quest.4513758183EFECE7.title: "¡&aReplicación!"
 	quest.4526B82A151F72AC.quest_desc: [
 		"Bloque principal para el sistema de almacenamiento de &5este mod&r."
 		""
@@ -3068,7 +3043,6 @@
 		"Cada consumo usa &9128mb&r, independientemente de cuánto llene la barra."
 	]
 	quest.478A6A8ADA223AEF.title: "Cantimplora"
-	quest.47A87F0901355498.quest_subtitle: "Usado para almacenar &cChips"
 	quest.47A8E5DC11E846C5.quest_desc: [
 		"  Antes de hacer &bBronce&r, necesitarás un &b&oMartillo de Forja&r. Es básicamente un &bYunque&r más grande, pero sin superficie curva, así que no podrás usarlo como tal."
 		""
@@ -4048,7 +4022,6 @@
 	]
 	quest.6387004E98403CCE.quest_desc: ["El &bCristalizador Químico&r usa &dsuspensión de mineral purificada&r y la &9cristaliza&r en cristales."]
 	quest.6387004E98403CCE.title: "Cristalizador Químico"
-	quest.6392FB264D1B2E52.quest_subtitle: "Usado dentro de la &aCámara de Identificación"
 	quest.63B54338B8D5823B.quest_desc: [
 		"El &bAplicador de Color puede usarse para &6pintar&b bloques coloreables&f, que incluyen cables, lana, terracota, vidrio, concreto y cualquier otra cosa que se te ocurra&f. Usa &bBolas de Pintura o Tintes Específicos&b para &6pintar &fy &bbolas de nieve&6 para limpiar la pintura&f. Usa el &bCargador&f para cargar el Aplicador."
 		""
@@ -4494,31 +4467,6 @@
 		"{image:justdirethings:item/portal_fluid_catalyst width:100 height:100 align:center}"
 	]
 	quest.6B275A372AE020A8.quest_subtitle: "Más Fluidos"
-	quest.6B5431B3A107C9D5.quest_desc: [
-		"Una vez que hayas escaneado algunos items y almacenado sus valores en &cchips&r, puedes usar la &aTerminal de Replicación&r para &6solicitar items&r."
-		""
-		"Con una solicitud creada, los &aReplicadores&r usarán la &dMateria&r almacenada en tanques para replicar el item desde cero y enviarlo de vuelta a la &aterminal&r."
-		""
-		"{@pagebreak}"
-		""
-		"La &dMateria&aOpedia&r es una lista buscable que te permitirá &6buscar&r qué items tienen un &dValor de Materia&r específico."
-		""
-		"Puedes acceder usando el botón a la &9izquierda&r de la &bBarra de Búsqueda&r en la pantalla de la &aTerminal de Replicación&r, o haciendo clic en las pantallas de materia a la &9derecha&r de la terminal."
-		""
-		"En la barra de búsqueda de la &dMateria&aOpedia&r puedes usar:"
-		""
-		"&l*&r &atierra>10&r mostrará todos los items que tengan más de 10 de tierra"
-		""
-		"&l*&r &4nether=20&r mostrará todos los items que tengan exactamente 20 de nether"
-		""
-		"&l*&r &dquantum<6&r mostrará todos los items que tengan menos de 6 de quantum"
-		""
-		"&l*&r &2!tierra&r mostrará todos los items que no tengan tierra"
-		""
-		"&l*&r &7*metálico&r mostrará todos los items que solo tengan metálico"
-	]
-	quest.6B5431B3A107C9D5.quest_subtitle: "La interfaz de todas las operaciones."
-	quest.6B5431B3A107C9D5.title: "Terminal de Replicación"
 	quest.6B61D20396D57CB8.quest_desc: ["Cuando un &bDiamante&r es &6arrojado&r al &5Fuego Espiritual&r, se convierte en una Gema Sintonizada con Espíritus. Puedes necesitar varios."]
 	quest.6B61D20396D57CB8.quest_subtitle: "Mil espíritus en sus facetas"
 	quest.6BD625E5CA469914.quest_desc: [
@@ -5038,7 +4986,7 @@
 	quest.7A6C1605F32F695F.quest_subtitle: "¿Es solo un horno?"
 	quest.7A73A6CC630BAA3F.quest_subtitle: "¡Peleas contra Jefes sin Fin!"
 	quest.7A73A6CC630BAA3F.title: "&dBoss Rush"
-	quest.7A79DC2CE5CC9DEE.quest_subtitle: "Completa el capítulo de misiones."
+	quest.7A79DC2CE5CC9DEE.quest_desc: ["someone stole this one, thanks obama!"]
 	quest.7A79DC2CE5CC9DEE.title: "&aReplicación"
 	quest.7A7A4553203B4A21.quest_desc: [
 		"El &bEnsamblador de Cristales&f puede usarse para &7automatizar la fabricación de &bBloques Entrozados en Brotes&f y otros varios objetos de &bExtendedAE&f."
@@ -5262,18 +5210,6 @@
 		"Puedes hacer &2biocombustible&r &6triturando&r casi cualquier &bmaterial orgánico&r."
 	]
 	quest.7FC6AE9DB7C1DA52.title: "Generador Bio"
-	quest.7FCA9352AF05C235.quest_desc: [
-		"Estas tuberías &6automatizarán&r algunos procesos:"
-		""
-		"Transferir &6Energía&r: "
-		"- Funcionan como cualquier otra &bTubería de Energía&r."
-		""
-		"Transferir &dMateria&r: "
-		"- Desde el &bDesintegrador&r a &bTanques de Materia&r "
-		""
-		"- Desde &d&lTanques de Materia&r a otras &bmáquinas&r que lo necesiten."
-	]
-	quest.7FCA9352AF05C235.quest_subtitle: "Las tuberías de materia te permitirán conectar máquinas de &aReplicación&r."
 	quest.7FD0A63CDC267251.quest_desc: ["El número de entidades generadas a la vez."]
 	quest.7FD0A63CDC267251.quest_subtitle: "+1 Conteo de Generación"
 	quest.7FD2368444636E93.quest_desc: [

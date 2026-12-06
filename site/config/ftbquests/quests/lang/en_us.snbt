@@ -30,7 +30,6 @@
 	chapter.5A3894BACC5E8994.title: "Theurgy"
 	chapter.5BF964A2F3CAA6E8.title: "Transportation"
 	chapter.61F4FCD929EE04DC.title: "Apotheosis"
-	chapter.679ED31B5B1D91DA.title: "Replication"
 	chapter.6A5B4531418CC297.title: "Modern Industrialization"
 	chapter.70FFEE37C7ABD690.title: "Applied Energistics"
 	chapter.7269FD2B5B0F0424.title: "Occultism"
@@ -1943,14 +1942,6 @@
 	quest.1CD3AD0FB5604882.quest_desc: ["Craft the &bApothic Enchanting Table&r and begin using &2Eterna&r, &4Quanta&r and &5Arcana&r to push enchanting beyond vanilla limits, with progression reaching level 100."]
 	quest.1CD3AD0FB5604882.quest_subtitle: "Begin the overhaul"
 	quest.1CD3AD0FB5604882.title: "The Secrets of Enchanting"
-	quest.1CD404EA948FF868.quest_desc: [
-		"Using this &bmachine&r you will &6transform&r any item with matter values into &dMatter."
-		""
-		"You'll notice when &6hovering&r certain items, they'll have &9Matter Values&r added to them."
-		""
-		"The exact values can be viewed by holding the &6Shift&r key while hovering said item."
-	]
-	quest.1CD404EA948FF868.quest_subtitle: "Transforms items into &dMatter"
 	quest.1D1DD3909A2F92F1.title: "hidden/status_effects/lava_gliding"
 	quest.1D249BAAD819E83F.quest_desc: [
 		"This machine &6converts&r &bForge Energy&r (&9compatible with RF and many other mods’ energy&r) into &7compressed air&r. "
@@ -2519,12 +2510,6 @@
 	]
 	quest.24A4F1AA0BFFE867.quest_subtitle: "It's Getting &cHot&r In Here"
 	quest.24A4F1AA0BFFE867.title: "Electric Blast Furnace"
-	quest.24A9E9A5E3B7B041.quest_desc: [
-		"The &aIdentification Chamber&r will &6scan&r items to know their matter values and store them into &cchips&r. "
-		""
-		"Those &cChips&r can be stored in the &bChip Storage&r and will be available to the network."
-	]
-	quest.24A9E9A5E3B7B041.quest_subtitle: "Passport Please!"
 	quest.24AE78EE11D2AFFD.title: "Shards"
 	quest.24B44DAA8C43CF11.quest_desc: [
 		"The &bConfigurator&r is more than just a wrench - it's the essential tool for managing your &eMekanism&r setup."
@@ -2759,8 +2744,6 @@
 	quest.28CE46C5E5AFD464.title: "unlocks/malachite/fractal_glass_crest_bident"
 	quest.28D21FEB05973DE7.title: "unlocks/trinkets/shieldgrasp_amulet"
 	quest.28D8463C6036B3BF.title: "Hamimelon"
-	quest.28EB489B44A05070.quest_desc: ["&aReplicators&r will use the &dMatter&r stored in tanks to replicate the item from scratch and send it back to the &bterminal&r."]
-	quest.28EB489B44A05070.quest_subtitle: "Uses matter stored to create items."
 	quest.2909AE63FA355344.quest_desc: [
 		"Some &bquests&r will have &bT3 Codex&r &8(Ancient Codex Entry)&r reward."
 		""
@@ -4633,7 +4616,6 @@
 	quest.448D7A215A175817.quest_subtitle: "Rituals and Spirits"
 	quest.4495BAAD56BBD655.title: "hidden/visit_dd_biomes/deep_dripstone_caves"
 	quest.44A4CE1A39D93FE5.title: "milestones/reveal_radiating_ender"
-	quest.44ABC5C2552BF034.quest_subtitle: "Stores matter for the &aDisintegrator"
 	quest.44B09234621BDBA6.quest_desc: ["This &6special&r &bpickaxe,&r while very &6brittle&r, will allow you to &6harvest&r Otherworld materials, such as &bIesnium&r, more effectively."]
 	quest.44B09234621BDBA6.quest_subtitle: "Demon's Dream Pickaxe"
 	quest.44CF046B1DFBA189.title: "unlocks/colored_lamps/white_lamp"
@@ -4657,13 +4639,6 @@
 	quest.44F1547CBC3ACB89.title: "unlocks/gemstone_lights/citrine"
 	quest.44F194EDF903B301.title: "hidden/status_effects/any_sleep"
 	quest.45013F74F5B4A93E.quest_desc: ["This Rod can locate &9Rare&r materials."]
-	quest.4513758183EFECE7.quest_desc: [
-		"&aReplication&r is a tech mod that allows you to &6replicate&r resources of similar types. "
-		""
-		"You can transform &edirt&r to &8stone&r but you can't transform &edirt&r to &bdiamonds&r."
-	]
-	quest.4513758183EFECE7.quest_subtitle: "Turn &dMatter&r into nearly anything."
-	quest.4513758183EFECE7.title: "&aReplication!"
 	quest.4526B82A151F72AC.quest_desc: [
 		"Main block to be used for &5the mod&r storage system."
 		""
@@ -4865,7 +4840,6 @@
 	]
 	quest.478A6A8ADA223AEF.quest_subtitle: "Portable nutrition, wherever you go"
 	quest.478A6A8ADA223AEF.title: "Canteen"
-	quest.47A87F0901355498.quest_subtitle: "Used to store &cChips"
 	quest.47A8E5DC11E846C5.quest_desc: [
 		"  Before you can even make &bBronze&r, you'll need to put together a &b&oForge Hammer&r. It's pretty much a bigger &bAnvil&r, but it's just got a flat top so you won't be able to use it as an anvil."
 		""
@@ -6573,7 +6547,6 @@
 	quest.6387004E98403CCE.quest_subtitle: "Crystal Clear"
 	quest.6387004E98403CCE.title: "Chemical Crystallizer"
 	quest.638AFEA3C087BB2D.title: "hidden/visit_dd_biomes/black_langast"
-	quest.6392FB264D1B2E52.quest_subtitle: "Used within the &aIdentification Chamber"
 	quest.63B54338B8D5823B.quest_desc: [
 		"The &bColor Applicator can be used to &6paint&b colorable blocks&f, which include cables, wool, terracotta, glass, concrete and anything else you can think of&f. Use&b Paintballs or Specific Dyes&b to &6paint &fand &bsnowballs&6 to clean off the paint&f. Use the &bCharger&f to charge the Applicator."
 		""
@@ -7143,31 +7116,6 @@
 		"{image:justdirethings:item/portal_fluid_catalyst width:100 height:100 align:center}"
 	]
 	quest.6B275A372AE020A8.quest_subtitle: "More Fluidics"
-	quest.6B5431B3A107C9D5.quest_desc: [
-		"Once you have scanned some items and stored their values into &cchips&r you can use the &aReplication Terminal&r to &6request items&r. "
-		""
-		"With a request created &aReplicators&r will use the &dMatter&r stored in tanks to replicate the item from scratch and send it back to the &aterminal&r."
-		""
-		"{@pagebreak}"
-		""
-		"&dMatter&aOpedia&r is a searcheable list that will allow you to &6search&r what items have a specific &dMatter Value&r. "
-		""
-		"You can access using the button on the &9left&r of the &bSearch Bar&r in the &aReplication Terminal&r screen, you can also access it by clicking on the matter displays on the &9right&r of the terminal."
-		""
-		"In the search bar of the &dMatter&aOpedia&r you can use:"
-		""
-		"&l*&r &aearth>10&r will show all the items that have more than 10 earth"
-		""
-		"&l*&r &4nether=20&r will show all the items that have exactly 20 nether"
-		""
-		"&l*&r &dquantum<6&r will show all the items that have less than 6 quantum"
-		""
-		"&l*&r &2!earth&r will show all the items that don't have earth"
-		""
-		"&l*&r &7*metallic&r will show all the items that only have metallic"
-	]
-	quest.6B5431B3A107C9D5.quest_subtitle: "The interface of all operations."
-	quest.6B5431B3A107C9D5.title: "Replication Terminal"
 	quest.6B61D20396D57CB8.quest_desc: ["When a &bDiamond&r is &6thrown&r into &5Spiritfire&r, it becomes a Spirit Attuned Gem. You may need several."]
 	quest.6B61D20396D57CB8.quest_subtitle: "A thousand spirits in its facets"
 	quest.6BCBBC012ECD3971.title: "unlocks/redstone/redstone_calculator"
@@ -8012,7 +7960,7 @@
 	quest.7A6C1605F32F695F.quest_subtitle: "It's just an oven?"
 	quest.7A73A6CC630BAA3F.quest_subtitle: "Endless Boss Fights!"
 	quest.7A73A6CC630BAA3F.title: "&dBoss Rush"
-	quest.7A79DC2CE5CC9DEE.quest_subtitle: "Complete the quest chapter."
+	quest.7A79DC2CE5CC9DEE.quest_desc: ["someone stole this one, thanks obama!"]
 	quest.7A79DC2CE5CC9DEE.title: "&aReplication"
 	quest.7A7A4553203B4A21.quest_desc: [
 		"The &bCrystal Assembler&f can be used to &7automate the crafting of the &bBudding Entroized Blocks&f and other various items from&b ExtendedAE&f."
@@ -8353,18 +8301,6 @@
 	]
 	quest.7FC6AE9DB7C1DA52.quest_subtitle: "Turn waste into power"
 	quest.7FC6AE9DB7C1DA52.title: "Bio-Generator"
-	quest.7FCA9352AF05C235.quest_desc: [
-		"These pipes will &6automate&r some processes:"
-		""
-		"Transfer &6Power&r: "
-		"- They work like any other &bPower Pipe&r."
-		""
-		"Transfer &dMatter&r: "
-		"- From the &bDisintegrator&r to &bMatter Tanks&r "
-		""
-		"- From &d&lMatter Tanks&r to other &bmachines&r that need it."
-	]
-	quest.7FCA9352AF05C235.quest_subtitle: "Matter pipes will allow you to connect &aReplication&r machines."
 	quest.7FD0A63CDC267251.quest_desc: [
 		"The &bFrontier Spawner Upgrade Rune&f improves the basic spawning statistics of a spawner."
 		""

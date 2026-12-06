@@ -4,12 +4,16 @@
       "base": "#606060"
     },
     "display": {
-      "offset": [0, 1, 0],
-      "scale": 1.0
+      "offset": [0, 2, -6],
+      "rotation": [90, 0, 0],
+      "scale": 1.5
     },
     "item": {
-      "id": "replication:replicator",
-      "count": 1
+      "id": "hostilenetworks:data_model",
+      "count": 1,
+      "components": {
+        "hostilenetworks:data_model": "hostilenetworks:twilightforest/death_tome"
+      }
     },
     "animation": {
         "type": "spinning",
