@@ -3118,7 +3118,7 @@ hash = "8094cb94ddd1949204255bac9256a6b62d4de06ec0fe9bb7f5cd60293ea9b28a"
 
 [[files]]
 file = "config/c2me.toml"
-hash = "080d319347491613cf90310847ab3d9babf69d1c42c10e2e6b8e8e00f112592e"
+hash = "c6748adf4ef19c95401b30705f85f3f0a6e5099085de548f647bb77991546c11"
 
 [[files]]
 file = "config/cable_facades-common.toml"

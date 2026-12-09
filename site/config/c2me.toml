@@ -168,7 +168,7 @@ threadPoolPriority = "default"
 	# 
 	# This is currently deprecated and will be removed in the future.
 	# 
-	useLegacyScheduling = "default"
+	useLegacyScheduling = true
 	# (Default: false) Whether to enable low memory mode
 	# 
 	# This option will attempt to aggressively unload unused chunks.
