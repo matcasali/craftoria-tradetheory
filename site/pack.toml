@@ -1,12 +1,12 @@
 name = "Craftoria + Trade Theory"
 author = "Casupola, Raiden"
-version = "1.37.0+tradetheory-1.4.1"
+version = "1.37.0+tradetheory-1.5.0"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "3f64097ff7ada3e7b569b12b72b7cb542ce7f513ed19e180deba7837cd9a18ff"
+hash = "b3f70ee71da3dfd8bffea00d8df2af5e5562e0d25bf013e2422dda1e8e015071"
 
 [versions]
 minecraft = "1.21.1"
