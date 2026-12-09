@@ -33,6 +33,8 @@ Launch. Every launch brings the pack up to date.
   placing or using, hidden from EMI, and a red "Disabled in this pack" tooltip on copies players already have.
 - **Reliquary's Tome of Alkahestry** is off the same way, and Reliquary's own switch (`pack.json`) turns off its
   alkahestry recipes.
+- **C2ME** uses legacy scheduling: `useLegacyScheduling = true` in `config/c2me.toml` (`pack.json`), so a chunk's
+  neighbours are always loaded with it. C2ME marks the option deprecated; when it goes, the build stops at this entry.
 - **Artifacts' Everlasting Beef and Eternal Steak** (infinite food) are off the same way: they can't be eaten.
   Craftoria's `config/artifacts/*.toml` has no effect, because Reliquified Artifacts stops Artifacts from reading it.
 - **File name case:** Craftoria's index names some files in another case than its repository (quest chapters such as

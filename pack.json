@@ -60,6 +60,13 @@
       "regex": "(?m)^([ \\t]*alkahestryTome[ \\t]*=[ \\t]*)false",
       "replace": "\\g<1>true",
       "count": 1
+    },
+    {
+      "note": "C2ME: legacy scheduling of neighbour chunks on (always loads a chunk's neighbours with it)",
+      "file": "config/c2me.toml",
+      "regex": "(?m)^([ \\t]*useLegacyScheduling[ \\t]*=[ \\t]*)\"default\"",
+      "replace": "\\g<1>true",
+      "count": 1
     }
   ],
   "removeQuestChapters": [
