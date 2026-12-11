@@ -1,13 +1,13 @@
 name = "Advanced Peripherals"
-filename = "AdvancedPeripherals-1.21.1-0.8.1a.jar"
+filename = "AdvancedPeripherals-1.21.1-0.8.2a.jar"
 side = "both"
 
 [download]
+url = "https://cdn.modrinth.com/data/SOw6jD6x/versions/fxjzpAbL/AdvancedPeripherals-1.21.1-0.8.2a.jar"
 hash-format = "sha1"
-hash = "d56e548fde2fed47e96ed32a37310d88765d3df0"
-mode = "metadata:curseforge"
+hash = "94bf731db54b6ca717b1269d2e6a3ff9c17713df"
 
 [update]
-[update.curseforge]
-file-id = 8805548
-project-id = 431725
+[update.modrinth]
+mod-id = "SOw6jD6x"
+version = "fxjzpAbL"

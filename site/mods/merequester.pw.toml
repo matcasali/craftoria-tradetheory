@@ -1,13 +1,13 @@
 name = "ME Requester"
-filename = "merequester-neoforge-1.21.1-1.5.0.jar"
+filename = "merequester-neoforge-1.21.1-1.5.1.jar"
 side = "both"
 
 [download]
-url = "https://cdn.modrinth.com/data/E6BFl96N/versions/hLs5MFnR/merequester-neoforge-1.21.1-1.5.0.jar"
+url = "https://cdn.modrinth.com/data/E6BFl96N/versions/aDF1ew8Y/merequester-neoforge-1.21.1-1.5.1.jar"
 hash-format = "sha1"
-hash = "4c651fa3934775bb4f3e2e8768d39b543f4a3cae"
+hash = "e3a7fdb4c931afd4f132b99e349c2c619d7b68e5"
 
 [update]
 [update.modrinth]
 mod-id = "E6BFl96N"
-version = "hLs5MFnR"
+version = "aDF1ew8Y"
