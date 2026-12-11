@@ -41,7 +41,11 @@ Launch. Every launch brings the pack up to date.
   `chapters/completionist.snbt` for `Completionist.snbt`, reward tables). The build takes those files under the index's
   name, as Craftoria's CurseForge zip has them.
 - **Dependencies:** the pack keeps Craftoria's NeoForge version unless a bundled mod declares a higher minimum.
-  Mods in `extra/pins/` replace Craftoria's copies only while Craftoria's are older.
+  Mods in `extra/pins/` (packwiz files named as Craftoria's, with a direct download) replace Craftoria's copies
+  only while Craftoria's are older, so they retire by themselves once Craftoria catches up. The players' zip carries
+  a pinned mod's jar, so its licence must allow that. Now: Advanced Peripherals 0.8.2a (the ME Bridge no longer
+  scans the whole network every tick), AE2 19.2.20, ME Requester 1.5.1 (lag from blocked requests), and Data
+  Anchor 2.0.0.18, CorgiLib 5.0.0.10 and Oh The Trees You'll Grow 5.3.6 (server memory leaks).
 - **Players (now):** a CurseForge-format zip: Craftoria's own for the release, with bundled mods and pins added as
   overrides (`build.py curseforge`), attached to a GitHub release; the site's link redirects to the latest one.
   Prism imports it and updates it from the same link (Edit instance > Modpack > Update Pack) with its own downloader
@@ -61,7 +65,7 @@ Launch. Every launch brings the pack up to date.
 | `pack.json` | Name, site address, Craftoria repository, entries added to config lists (`configLists`), changes to Craftoria's files (`removeFiles`, `fileEdits`, `removeQuestChapters`) |
 | `extra/overrides/` | Files added to the instance (or replacing Craftoria's): our KubeJS scripts, the Replication trophy |
 | `extra/files/` | One jar each for Trade Theory, OrbitPerm and the Framed Blocks Building Gadgets Support fork |
-| `extra/pins/` | Mods to raise when Craftoria's are older |
+| `extra/pins/` | Newer versions of Craftoria's mods, used while Craftoria's are older |
 | `extra/mods/` | Mods Craftoria doesn't ship (packwiz files pointing at CurseForge) |
 | `scripts/build.py` | `check` / `build` / `site` |
 | `updater/` | The updater for Prism and the server |

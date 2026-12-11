@@ -7,8 +7,8 @@
     python scripts/build.py site      # copies pack/ to site/ with the server kit, the page and the zip's redirect
 
 Craftoria (TeamAOF/Craftoria) is a packwiz pack: every release tag holds pack.toml, index.toml and the files they
-list. This pack adds Trade Theory, OrbitPerm and our framedbg2support fork from extra/files/, plus pins for dependencies
-newer than Craftoria ships (NeoForge: the highest minimum the bundled jars declare; mods: extra/pins/), plus mods
+list. This pack adds Trade Theory, OrbitPerm and our framedbg2support fork from extra/files/, plus newer versions than
+Craftoria ships (NeoForge: the highest minimum the bundled jars declare; mods: extra/pins/), plus mods
 Craftoria doesn't have (extra/mods/, packwiz files pointing at CurseForge), plus entries added to lists in Craftoria's
 config files (pack.json's configLists), plus changes to Craftoria's own files (extra/overrides/, and pack.json's
 removeFiles, fileEdits and removeQuestChapters). Settings are in pack.json.
@@ -60,7 +60,8 @@ def get(url):
 
 
 def version_key(v):
-    return [int(x) if x.isdigit() else x for x in re.split(r"[.\-+]", v)]
+    """Comparable form of a version: its numbers, each with the letters right after it (0.8.2a -> 0, 8, 2a)."""
+    return [(int(n), s) for n, s in re.findall(r"(\d+)([a-z]*)", v.lower())]
 
 
 def release():
@@ -91,9 +92,10 @@ def check():
 
 
 def pin_version(pw_toml_text):
-    """The version in a packwiz mod file's filename (e.g. geckolib-neoforge-1.21.1-4.8.2.jar -> 4.8.2)."""
+    """The version in a packwiz mod file's filename (e.g. geckolib-neoforge-1.21.1-4.8.2.jar -> 4.8.2,
+    AdvancedPeripherals-1.21.1-0.8.2a.jar -> 0.8.2a)."""
     name = tomllib.loads(pw_toml_text)["filename"]
-    m = re.search(r"(\d+(?:\.\d+){1,3})(?=\.jar$)", name)
+    m = re.search(r"(\d+(?:\.\d+){1,3}[a-z]?)(?=\.jar$)", name)
     return m.group(1) if m else "0"
 
 
@@ -154,7 +156,7 @@ def build():
         shutil.copy2(jar, PACK / "mods" / jar.name)
     mod_version = re.search(r"tradetheory-(.+)\.jar$", jars[0].name).group(1)
 
-    # pins: a mod Trade Theory needs newer than Craftoria ships
+    # pins: newer versions of Craftoria's mods (fixes, or what our jars need), used while Craftoria's are older
     pins = []
     for pin in sorted((ROOT / "extra" / "pins").glob("*.pw.toml")):
         theirs = PACK / "mods" / pin.name
